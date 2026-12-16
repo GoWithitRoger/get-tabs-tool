@@ -1,18 +1,26 @@
-# Get Tabs Tool
+# <img src="icon.svg" alt="" width="32" align="absmiddle"> Get Tabs Tool
 
-A small macOS command-line utility that returns the titles and URLs of open Safari tabs as JSON. It
-uses AppleScript through a short Python wrapper and can also be called from local automation tools.
+A small Mac command that lists every open Safari tab as JSON, so a script or an AI assistant can use what you're currently reading.
 
-The tool targets a specific macOS workflow. Changes to Safari, macOS permissions, or assistant
-integrations may require updates.
+```console
+$ uv run get_tabs_tool.py
+[
+  {
+    "title": "Example Domain",
+    "url": "https://example.com/"
+  }
+]
+```
 
-## Requirements
+## Why
 
-- macOS with Safari
-- Python 3.12 or newer
-- [uv](https://docs.astral.sh/uv/)
+Copying links out of Safari one at a time is slow when you want to save, sort, or ask an AI assistant about everything you have open. This hands over the whole list at once, in a format other programs can read.
 
-## Usage
+It only reads titles and addresses. It doesn't read page contents, change any tabs, or send anything anywhere itself. Any program you connect it to will see the full list, so keep that in mind with private tabs.
+
+## Try it
+
+You need a Mac with Safari, Python 3.12 or newer, and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 git clone https://github.com/GoWithitRoger/get-tabs-tool.git
@@ -20,40 +28,25 @@ cd get-tabs-tool
 uv run get_tabs_tool.py
 ```
 
-Example output:
+The first time, macOS asks whether your terminal may control Safari. You can change the answer later in **System Settings → Privacy & Security → Automation**.
 
-```json
-[
-  {
-    "title": "Example",
-    "url": "https://example.com/"
-  }
-]
-```
+If Safari isn't running, the result is an empty list. Errors are printed as JSON too, with exit status 1.
 
-The first run may prompt your terminal application for permission to control Safari. If needed,
-review the setting under **System Settings → Privacy & Security → Automation**.
+## Use it from Gemini CLI
 
-## Gemini CLI helper scripts
-
-The repository includes `discover_tools.sh` and `call_tool.sh` for the older Gemini CLI local-tool
-interface. Point Gemini's `toolDiscoveryCommand` and `toolCallCommand` settings at those files and
-make them executable:
-
-```bash
-chmod +x discover_tools.sh call_tool.sh
-```
-
-Those scripts are a convenience and may change with Gemini CLI releases. The standalone Python
-command does not depend on Gemini.
+[`discover_tools.sh`](discover_tools.sh) describes the tool and [`call_tool.sh`](call_tool.sh) runs it. Set Gemini CLI's tool discovery command and tool call command to the full paths of those two files. This may change with Gemini CLI releases; the command above works without it.
 
 ## Development
 
-The parser tests do not open Safari and can run on any platform:
+The tests don't need Safari:
 
 ```bash
-python -m unittest discover -s tests
+python3 -m unittest discover -s tests
 ```
+
+## About
+
+I decided what this should do and directed AI coding agents to write it.
 
 ## License
 
